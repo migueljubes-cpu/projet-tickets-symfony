@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le ticket{% endblock %}
+
+{% block body %}
+<section class="card edit-card">
+    <p class="eyebrow">Traitement interne</p>
+    <h1 class="page-title">Modifier le ticket #{{ ticket.id }}</h1>
+
+    <div class="ticket-summary">
+        <strong>{{ ticket.authorEmail }}</strong>
+        <p>{{ ticket.description }}</p>
+    </div>
+
+    {{ form_start(ticket_form) }}
+
+    <div class="form-group">
+        {{ form_label(ticket_form.status) }}
+        {{ form_widget(ticket_form.status) }}
+        {{ form_errors(ticket_form.status) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_label(ticket_form.responsible) }}
+        {{ form_widget(ticket_form.responsible) }}
+        {{ form_errors(ticket_form.responsible) }}
+    </div>
+
+    {{ form_row(ticket_form.submit) }}
+
+    {{ form_end(ticket_form) }}
+
+    <p>
+        <a
+            class="text-link"
+            href="{{ path(
+                'app_ticket_show',
+                {id: ticket.id}
+            ) }}"
+        >
+            Annuler
+        </a>
+    </p>
+</section>
+{% endblock %}

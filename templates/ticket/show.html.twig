@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+
+{% block body %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Détail du ticket</p>
+        <h1 class="page-title">Ticket #{{ ticket.id }}</h1>
+    </div>
+
+    <a
+        class="button button-primary"
+        href="{{ path(
+            'app_ticket_edit',
+            {id: ticket.id}
+        ) }}"
+    >
+        Modifier
+    </a>
+</div>
+
+<div class="card detail-card">
+    <dl class="detail-grid">
+        <div>
+            <dt>Auteur</dt>
+            <dd>{{ ticket.authorEmail }}</dd>
+        </div>
+
+        <div>
+            <dt>Catégorie</dt>
+            <dd>{{ ticket.category.name }}</dd>
+        </div>
+
+        <div>
+            <dt>Statut</dt>
+            <dd>{{ ticket.status.name }}</dd>
+        </div>
+
+        <div>
+            <dt>Responsable</dt>
+            <dd>
+                {{ ticket.responsible
+                    ? ticket.responsible.displayName
+                    : 'Non attribué'
+                }}
+            </dd>
+        </div>
+
+        <div>
+            <dt>Date d'ouverture</dt>
+            <dd>{{ ticket.openedAt|date('d/m/Y H:i') }}</dd>
+        </div>
+
+        <div>
+            <dt>Date de fermeture</dt>
+            <dd>
+                {{ ticket.closedAt
+                    ? ticket.closedAt|date('d/m/Y H:i')
+                    : 'Non fermé'
+                }}
+            </dd>
+        </div>
+    </dl>
+
+    <div class="description-box">
+        <h2>Description</h2>
+        <p>{{ ticket.description }}</p>
+    </div>
+</div>
+
+<p>
+    <a class="text-link" href="{{ path('app_ticket_index') }}">
+        Retour à la liste
+    </a>
+</p>
+{% endblock %}
