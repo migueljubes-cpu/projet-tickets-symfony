@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une catégorie{% endblock %}
+
+{% block body %}
+<section class="card edit-card">
+    <h1 class="page-title">Ajouter une catégorie</h1>
+
+    {{ include('category/_form.html.twig') }}
+
+    <p>
+        <a class="text-link" href="{{ path('app_category_index') }}">
+            Retour
+        </a>
+    </p>
+</section>
+{% endblock %}

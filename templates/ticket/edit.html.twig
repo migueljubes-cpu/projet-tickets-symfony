@@ -4,8 +4,9 @@
 
 {% block body %}
 <section class="card edit-card">
-    <p class="eyebrow">Traitement interne</p>
-    <h1 class="page-title">Modifier le ticket #{{ ticket.id }}</h1>
+    <h1 class="page-title">
+        Modifier le ticket #{{ ticket.id }}
+    </h1>
 
     <div class="ticket-summary">
         <strong>{{ ticket.authorEmail }}</strong>
@@ -20,11 +21,13 @@
         {{ form_errors(ticket_form.status) }}
     </div>
 
-    <div class="form-group">
-        {{ form_label(ticket_form.responsible) }}
-        {{ form_widget(ticket_form.responsible) }}
-        {{ form_errors(ticket_form.responsible) }}
-    </div>
+    {% if is_admin %}
+        <div class="form-group">
+            {{ form_label(ticket_form.responsible) }}
+            {{ form_widget(ticket_form.responsible) }}
+            {{ form_errors(ticket_form.responsible) }}
+        </div>
+    {% endif %}
 
     {{ form_row(ticket_form.submit) }}
 

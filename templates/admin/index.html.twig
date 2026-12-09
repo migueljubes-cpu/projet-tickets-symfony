@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration{% endblock %}
+
+{% block body %}
+<h1 class="page-title">Administration</h1>
+
+<div class="admin-links">
+    <a class="card admin-link" href="{{ path('app_category_index') }}">
+        Catégories
+    </a>
+
+    <a class="card admin-link" href="{{ path('app_status_index') }}">
+        États
+    </a>
+
+    <a class="card admin-link" href="{{ path('app_admin_responsible_index') }}">
+        Responsables
+    </a>
+
+    <a class="card admin-link" href="{{ path('app_admin_ticket_index') }}">
+        Tickets
+    </a>
+</div>
+{% endblock %}

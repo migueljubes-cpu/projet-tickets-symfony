@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Responsables{% endblock %}
+
+{% block body %}
+<div class="page-heading">
+    <h1 class="page-title">Responsables</h1>
+
+    <a
+        class="button button-primary"
+        href="{{ path('app_admin_responsible_new') }}"
+    >
+        Ajouter
+    </a>
+</div>
+
+<div class="table-card">
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Adresse e-mail</th>
+                    <th>Rôle</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for responsible in responsibles %}
+                <tr>
+                    <td>{{ responsible.displayName }}</td>
+                    <td>{{ responsible.email }}</td>
+                    <td>
+                        {{ 'ROLE_ADMIN' in responsible.roles
+                            ? 'Administrateur'
+                            : 'Personnel'
+                        }}
+                    </td>
+                    <td>
+                        <a
+                            class="text-link"
+                            href="{{ path(
+                                'app_admin_responsible_edit',
+                                {id: responsible.id}
+                            ) }}"
+                        >
+                            Modifier
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">
+                        Aucun responsable.
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<p>
+    <a class="text-link" href="{{ path('app_admin_index') }}">
+        Retour à l’administration
+    </a>
+</p>
+{% endblock %}

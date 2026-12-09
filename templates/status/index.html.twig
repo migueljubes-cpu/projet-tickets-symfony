@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}États{% endblock %}
+
+{% block body %}
+<div class="page-heading">
+    <h1 class="page-title">États</h1>
+
+    <a class="button button-primary" href="{{ path('app_status_new') }}">
+        Ajouter
+    </a>
+</div>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for status in statuses %}
+            <tr>
+                <td>{{ status.name }}</td>
+                <td>
+                    <a
+                        class="text-link"
+                        href="{{ path(
+                            'app_status_edit',
+                            {id: status.id}
+                        ) }}"
+                    >
+                        Modifier
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="2">Aucun état.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<p>
+    <a class="text-link" href="{{ path('app_admin_index') }}">
+        Retour à l’administration
+    </a>
+</p>
+{% endblock %}

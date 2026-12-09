@@ -1,30 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Créer un ticket{% endblock %}
+{% block title %}Ouvrir un ticket{% endblock %}
 
 {% block body %}
-<section class="hero">
-    <div>
-        <p class="eyebrow">Support client</p>
-
-        <h1>Comment pouvons-nous vous aider ?</h1>
-
-        <p class="hero-text">
-            Décrivez votre demande. Notre équipe pourra ensuite
-            consulter, attribuer et suivre votre ticket.
-        </p>
-    </div>
-</section>
-
 <section class="card ticket-form-card">
-    <div class="section-heading">
-        <h2>Ouvrir un ticket</h2>
-
-        <p>
-            Les champs e-mail, catégorie et description
-            sont obligatoires.
-        </p>
-    </div>
+    <h1 class="page-title">Ouvrir un ticket</h1>
 
     {{ form_start(ticket_form) }}
 
@@ -44,10 +24,6 @@
         {{ form_label(ticket_form.description) }}
         {{ form_widget(ticket_form.description) }}
         {{ form_errors(ticket_form.description) }}
-
-        <p class="form-help">
-            Entre 20 et 250 caractères.
-        </p>
     </div>
 
     {{ form_row(ticket_form.submit) }}

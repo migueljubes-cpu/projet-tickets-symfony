@@ -18,12 +18,15 @@ class LoginControllerTest extends WebTestCase
         $em = $container->get('doctrine.orm.entity_manager');
         $userRepository = $em->getRepository(User::class);
 
-        // Remove any existing users from the test database
-        foreach ($userRepository->findAll() as $user) {
-            $em->remove($user);
-        }
+        // Remove only the temporary user created by this test
+        $existingUser = $userRepository->findOneBy([
+            'email' => 'email@example.com',
+        ]);
 
-        $em->flush();
+        if ($existingUser !== null) {
+            $em->remove($existingUser);
+            $em->flush();
+        }
 
         // Create a User fixture
         /** @var UserPasswordHasherInterface $passwordHasher */

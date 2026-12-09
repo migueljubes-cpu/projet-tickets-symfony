@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<section class="card edit-card">
+    <h1 class="page-title">{{ title }}</h1>
+
+    {{ form_start(form) }}
+
+    <div class="form-group">
+        {{ form_row(form.authorEmail) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.openedAt) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.closedAt) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.description) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.category) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.status) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.responsible) }}
+    </div>
+
+    {{ form_row(form.submit) }}
+
+    {{ form_end(form) }}
+
+    <p>
+        <a
+            class="text-link"
+            href="{{ path('app_admin_ticket_index') }}"
+        >
+            Retour
+        </a>
+    </p>
+</section>
+{% endblock %}

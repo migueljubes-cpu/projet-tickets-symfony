@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration des tickets{% endblock %}
+
+{% block body %}
+<div class="page-heading">
+    <h1 class="page-title">Tickets</h1>
+
+    <a
+        class="button button-primary"
+        href="{{ path('app_admin_ticket_new') }}"
+    >
+        Ajouter
+    </a>
+</div>
+
+<div class="table-card">
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Auteur</th>
+                    <th>Catégorie</th>
+                    <th>État</th>
+                    <th>Responsable</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for ticket in tickets %}
+                <tr>
+                    <td>#{{ ticket.id }}</td>
+                    <td>{{ ticket.authorEmail }}</td>
+                    <td>{{ ticket.category.name }}</td>
+                    <td>{{ ticket.status.name }}</td>
+                    <td>
+                        {{ ticket.responsible
+                            ? ticket.responsible.displayName
+                            : 'Non attribué'
+                        }}
+                    </td>
+                    <td>
+                        <a
+                            class="text-link"
+                            href="{{ path(
+                                'app_ticket_show',
+                                {id: ticket.id}
+                            ) }}"
+                        >
+                            Voir
+                        </a>
+
+                        <a
+                            class="text-link"
+                            href="{{ path(
+                                'app_admin_ticket_edit',
+                                {id: ticket.id}
+                            ) }}"
+                        >
+                            Modifier
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">Aucun ticket.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<p>
+    <a class="text-link" href="{{ path('app_admin_index') }}">
+        Retour à l’administration
+    </a>
+</p>
+{% endblock %}

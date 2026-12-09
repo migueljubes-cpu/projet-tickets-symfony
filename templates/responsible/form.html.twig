@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<section class="card edit-card">
+    <h1 class="page-title">{{ title }}</h1>
+
+    {{ form_start(form) }}
+
+    <div class="form-group">
+        {{ form_row(form.displayName) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.email) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.roles) }}
+    </div>
+
+    <div class="form-group">
+        {{ form_row(form.plainPassword) }}
+    </div>
+
+    {{ form_row(form.submit) }}
+
+    {{ form_end(form) }}
+
+    <p>
+        <a
+            class="text-link"
+            href="{{ path('app_admin_responsible_index') }}"
+        >
+            Retour
+        </a>
+    </p>
+</section>
+{% endblock %}

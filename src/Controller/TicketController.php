@@ -3,7 +3,8 @@
 namespace App\Controller;
 
 use App\Entity\Ticket;
-use App\Form\TicketUpdateType;
+use App\Form\AdminTicketType;
+use App\Form\StaffTicketType;
 use App\Repository\TicketRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -54,8 +55,12 @@ final class TicketController extends AbstractController
     ): Response {
         $previousStatus = $ticket->getStatus()?->getName();
 
+        $formType = $this->isGranted('ROLE_ADMIN')
+            ? AdminTicketType::class
+            : StaffTicketType::class;
+
         $form = $this->createForm(
-            TicketUpdateType::class,
+            $formType,
             $ticket
         );
 
@@ -96,6 +101,7 @@ final class TicketController extends AbstractController
         return $this->render('ticket/edit.html.twig', [
             'ticket' => $ticket,
             'ticket_form' => $form,
+            'is_admin' => $this->isGranted('ROLE_ADMIN'),
         ]);
     }
 }

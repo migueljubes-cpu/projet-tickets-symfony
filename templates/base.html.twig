@@ -6,7 +6,8 @@
         name="viewport"
         content="width=device-width, initial-scale=1"
     >
-    <title>{% block title %}Agence Tickets{% endblock %}</title>
+    <title>{% block title %}Gestion des tickets{% endblock %}</title>
+
     {% block stylesheets %}
         {{ importmap('app') }}
     {% endblock %}
@@ -15,7 +16,7 @@
 <header class="site-header">
     <div class="container header-content">
         <a class="brand" href="{{ path('app_home') }}">
-            Agence Tickets
+            Gestion des tickets
         </a>
 
         <nav class="navigation" aria-label="Navigation principale">
@@ -27,6 +28,12 @@
                 <a href="{{ path('app_ticket_index') }}">
                     Tickets
                 </a>
+
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_admin_index') }}">
+                        Administration
+                    </a>
+                {% endif %}
 
                 <span class="user-name">
                     {{ app.user.displayName }}

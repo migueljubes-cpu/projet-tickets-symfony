@@ -18,7 +18,7 @@ final class ApplicationControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains(
             'h1',
-            'Comment pouvons-nous vous aider ?'
+            'Ouvrir un ticket'
         );
         self::assertSelectorExists(
             'form[name="public_ticket"]'
